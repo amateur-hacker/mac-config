@@ -26,3 +26,17 @@ fi
 # The item invoking this script (name $NAME) will get its icon and label
 # updated with the current battery status
 sketchybar --set "$NAME" icon="$ICON" label="${PERCENTAGE}%"
+
+POWER_INFO=$(system_profiler SPPowerDataType 2>/dev/null)
+HEALTH=$(echo "$POWER_INFO" | awk '/Maximum Capacity:/ {print $3; exit}')
+CYCLES=$(echo "$POWER_INFO" | awk '/Cycle Count:/ {print $3; exit}')
+if [ -n "$HEALTH" ] && [ -n "$CYCLES" ]; then
+  sketchybar --set "$NAME.health" label="Health: $HEALTH" label.drawing=on icon.drawing=off
+  sketchybar --set "$NAME.cycles" label="Cycle Count: $CYCLES" label.drawing=on icon.drawing=off
+fi
+
+if [ "$SENDER" = "mouse.entered" ]; then
+  sketchybar --set "$NAME" popup.drawing=on
+elif [ "$SENDER" = "mouse.exited" ]; then
+  sketchybar --set "$NAME" popup.drawing=off
+fi

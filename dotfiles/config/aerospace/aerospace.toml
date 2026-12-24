@@ -7,12 +7,7 @@ after-startup-command = [
   'exec-and-forget borders active_color=0xffcdd6f4 inactive_color=0xff313244 width=5',
 ]
 exec-on-workspace-change = [
-  '/bin/bash',
-  '-c',
-  '~/.config/aerospace/scripts/workspace-change.sh; borders active_color=0xffcdd6f4 inactive_color=0xff313244 width=5',
-]
-on-focus-changed = [
-  "exec-and-forget borders active_color=0xffcdd6f4 inactive_color=0xff313244 width=5",
+  '~/.config/aerospace/scripts/workspace-change.sh',
 ]
 
 # -----------------------------

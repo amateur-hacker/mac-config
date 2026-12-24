@@ -17,6 +17,14 @@ SSID=$(ipconfig getsummary "$EN" | grep -Fxq "  Active : FALSE" && echo "" || ne
 
 if [ -z "$SSID" ]; then
   sketchybar --set "$NAME" icon="󰤭" label="" label.drawing=off icon.padding_left=0 icon.padding_right=0
+  sketchybar --set "$NAME.details" label="Not Connected" label.drawing=on icon.drawing=off
 else
-  sketchybar --set "$NAME" icon="󰤨" label="$SSID" label.drawing=on icon.padding_left=4 icon.padding_right=4
+  sketchybar --set "$NAME" icon="󰤨" label="" label.drawing=off icon.padding_left=4 icon.padding_right=4
+  sketchybar --set "$NAME.details" label="$SSID" label.drawing=on icon.drawing=off
+fi
+
+if [ "$SENDER" = "mouse.entered" ]; then
+  sketchybar --set "$NAME" popup.drawing=on
+elif [ "$SENDER" = "mouse.exited" ]; then
+  sketchybar --set "$NAME" popup.drawing=off
 fi

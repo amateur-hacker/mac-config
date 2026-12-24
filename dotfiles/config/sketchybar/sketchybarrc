@@ -66,7 +66,6 @@ sketchybar --add event aerospace_mode_change
 sketchybar --add event caffeine_update
 for sid in $(aerospace list-workspaces --all); do
     sketchybar --add item space.$sid left \
-        --subscribe space.$sid aerospace_workspace_change \
         --set space.$sid \
         background.corner_radius=5 \
         background.height=20 \
@@ -76,9 +75,10 @@ for sid in $(aerospace list-workspaces --all); do
         icon.padding_right=0 \
         label.padding_left=5 \
         label.padding_right=5 \
-        click_script="aerospace workspace $sid" \
-        script="$CONFIG_DIR/plugins/aerospace.sh"
+        click_script="aerospace workspace $sid"
 done
+sketchybar --set space.1 script="$CONFIG_DIR/plugins/aerospace.sh" \
+           --subscribe space.1 aerospace_workspace_change
 
 ##### Adding Left Items #####
 # We add some regular items to the left side of the bar, where
@@ -131,22 +131,55 @@ sketchybar --add item clock right \
            padding_left=1 padding_right=1 \
            --add item wifi right \
            --set wifi script="$PLUGIN_DIR/wifi.sh" \
+           label.drawing=off \
+           popup.drawing=off \
+           popup.align=center \
+           popup.height=22 \
+           popup.background.color=0xff1e1e2e \
+           popup.background.corner_radius=5 \
+           popup.background.height=22 \
+           popup.background.padding_left=4 \
+           popup.background.padding_right=4 \
            click_script="open x-apple.systempreferences:com.apple.preference.network" \
-           --subscribe wifi wifi_change \
+           --subscribe wifi wifi_change mouse.entered mouse.exited \
+           --add item wifi.details popup.wifi \
+           --set wifi.details icon.drawing=off label.drawing=on \
            --add item wifi_separator right \
            --set wifi_separator icon= label.drawing=off icon.drawing=on \
            padding_left=1 padding_right=1 \
            --add item battery right \
            --set battery update_freq=60 script="$PLUGIN_DIR/battery.sh" \
+           popup.drawing=off \
+           popup.align=center \
+           popup.height=22 \
+           popup.background.color=0xff1e1e2e \
+           popup.background.corner_radius=5 \
+           popup.background.height=22 \
+           popup.background.padding_left=4 \
+           popup.background.padding_right=4 \
            click_script="open x-apple.systempreferences:com.apple.preference.battery" \
-           --subscribe battery system_woke power_source_change \
+           --subscribe battery system_woke power_source_change mouse.entered mouse.exited \
+           --add item battery.health popup.battery \
+           --set battery.health icon.drawing=off label.drawing=on \
+           --add item battery.cycles popup.battery \
+           --set battery.cycles icon.drawing=off label.drawing=on \
            --add item battery_separator right \
            --set battery_separator icon= label.drawing=off icon.drawing=on \
            padding_left=1 padding_right=1 \
            --add item caffeine right \
-           --subscribe caffeine system_woke caffeine_update \
+           --subscribe caffeine system_woke caffeine_update mouse.entered mouse.exited \
            --set caffeine icon.drawing=on label.drawing=off script="$PLUGIN_DIR/caffeine.sh" \
+           popup.drawing=off \
+           popup.align=center \
+           popup.height=22 \
+           popup.background.color=0xff1e1e2e \
+           popup.background.corner_radius=5 \
+           popup.background.height=22 \
+           popup.background.padding_left=4 \
+           popup.background.padding_right=4 \
            click_script="BUTTON=1 $PLUGIN_DIR/caffeine.sh" \
+           --add item caffeine.details popup.caffeine \
+           --set caffeine.details icon.drawing=off label.drawing=on \
            --add item caffeine_separator right \
            --set caffeine_separator icon= label.drawing=off icon.drawing=on \
            padding_left=1 padding_right=1 \

@@ -14,6 +14,14 @@ fi
 
 if [ -f "$STATE_FILE" ] && [ "$(cat "$STATE_FILE")" = "on" ]; then
   sketchybar --set "$NAME" icon="󰅶"
+  sketchybar --set "$NAME.details" label="Off (Caffeine mode)" label.drawing=on icon.drawing=off
 else
   sketchybar --set "$NAME" icon="󰛊"
+  sketchybar --set "$NAME.details" label="On (Caffeine mode)" label.drawing=on icon.drawing=off
+fi
+
+if [ "$SENDER" = "mouse.entered" ]; then
+  sketchybar --set "$NAME" popup.drawing=on
+elif [ "$SENDER" = "mouse.exited" ]; then
+  sketchybar --set "$NAME" popup.drawing=off
 fi
