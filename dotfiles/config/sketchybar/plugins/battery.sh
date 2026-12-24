@@ -1,5 +1,16 @@
 #!/bin/sh
 
+case "$SENDER" in
+  mouse.entered)
+    sketchybar --set wifi popup.drawing=off --set caffeine popup.drawing=off --set "$NAME" popup.drawing=on
+    exit 0
+    ;;
+  mouse.exited|mouse.exited.global)
+    sketchybar --set "$NAME" popup.drawing=off
+    exit 0
+    ;;
+esac
+
 PERCENTAGE="$(pmset -g batt | grep -Eo "\d+%" | cut -d% -f1)"
 CHARGING="$(pmset -g batt | grep 'AC Power')"
 
@@ -33,10 +44,4 @@ CYCLES=$(echo "$POWER_INFO" | awk '/Cycle Count:/ {print $3; exit}')
 if [ -n "$HEALTH" ] && [ -n "$CYCLES" ]; then
   sketchybar --set "$NAME.health" label="Health: $HEALTH" label.drawing=on icon.drawing=off
   sketchybar --set "$NAME.cycles" label="Cycle Count: $CYCLES" label.drawing=on icon.drawing=off
-fi
-
-if [ "$SENDER" = "mouse.entered" ]; then
-  sketchybar --set "$NAME" popup.drawing=on
-elif [ "$SENDER" = "mouse.exited" ]; then
-  sketchybar --set "$NAME" popup.drawing=off
 fi

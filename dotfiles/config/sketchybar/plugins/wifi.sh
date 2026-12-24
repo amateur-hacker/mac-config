@@ -1,5 +1,16 @@
 #!/bin/sh
 
+case "$SENDER" in
+  mouse.entered)
+    sketchybar --set battery popup.drawing=off --set caffeine popup.drawing=off --set "$NAME" popup.drawing=on
+    exit 0
+    ;;
+  mouse.exited|mouse.exited.global)
+    sketchybar --set "$NAME" popup.drawing=off
+    exit 0
+    ;;
+esac
+
 EN=$(networksetup -listallhardwareports | awk '/Wi-Fi|AirPort/{getline; print $NF}')
 
 if [ "$BUTTON" = "1" ]; then
@@ -21,10 +32,4 @@ if [ -z "$SSID" ]; then
 else
   sketchybar --set "$NAME" icon="󰤨" label="" label.drawing=off icon.padding_left=4 icon.padding_right=4
   sketchybar --set "$NAME.details" label="$SSID" label.drawing=on icon.drawing=off
-fi
-
-if [ "$SENDER" = "mouse.entered" ]; then
-  sketchybar --set "$NAME" popup.drawing=on
-elif [ "$SENDER" = "mouse.exited" ]; then
-  sketchybar --set "$NAME" popup.drawing=off
 fi
