@@ -5,7 +5,7 @@ A reproducible macOS workspace engineered for speed, focus, and minimal friction
 ## Quick Start
 
 ```bash
-darwin-rebuild switch --flake .#machine
+sudo darwin-rebuild switch --flake .#machine
 ```
 
 ## Architecture
