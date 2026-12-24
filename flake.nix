@@ -104,6 +104,7 @@
           "ollama-app"
           "opencode-desktop"
           "openscreen"
+          "pika"
           # "raycast"
           # "shortcat"
           "shotcut"
