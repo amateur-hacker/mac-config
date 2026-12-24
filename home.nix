@@ -112,7 +112,7 @@ in
     neovim
     ninja
     nodejs
-    ollama
+    # ollama
     # opencode
     php
     pm2

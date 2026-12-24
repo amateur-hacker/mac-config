@@ -291,7 +291,7 @@
             ]
           },
           {
-            "description": "F4 opens Raycast instead of Spotlight",
+            "description": "F4 opens Tinycast instead of Spotlight",
             "manipulators": [
               {
                 "from": {
@@ -304,7 +304,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "open -a Raycast"
+                    "shell_command": "open -a tinycast"
                   }
                 ],
                 "type": "basic"

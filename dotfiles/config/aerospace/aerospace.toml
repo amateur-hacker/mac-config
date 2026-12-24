@@ -128,7 +128,7 @@ alt-shift-9 = 'exec-and-forget ~/.config/aerospace/scripts/move-and-update.sh 9'
 
 # Quick actions
 alt-enter = 'exec-and-forget open -na kitty'
-alt-slash = 'exec-and-forget open -a Raycast'
+alt-slash = 'exec-and-forget open -a tinycast'
 alt-shift-comma = 'exec-and-forget open -a "System Settings"'
 alt-shift-r = 'exec-and-forget aerospace reload-config && sketchybar --reload'
 alt-shift-a = 'exec-and-forget ~/.config/aerospace/scripts/toggle-caffeniate.sh'
@@ -156,7 +156,7 @@ c = [
   'mode main',
 ]
 f = [
-  'exec-and-forget ~/.config/aerospace/scripts/mode-reset.sh && open -a Finder',
+  'exec-and-forget ~/.config/aerospace/scripts/mode-reset.sh && open -a rustyfiles',
   'mode main',
 ]
 shift-f = [
@@ -294,7 +294,7 @@ if.app-name-regex-substring = 'Google Chrome'
 run = 'move-node-to-workspace 2'
 
 [[on-window-detected]]
-if.app-name-regex-substring = 'Finder'
+if.app-name-regex-substring = 'Finder|rustyfiles'
 run = 'move-node-to-workspace 3'
 
 [[on-window-detected]]

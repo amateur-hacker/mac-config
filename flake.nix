@@ -30,6 +30,7 @@
         font-awesome
         nerd-fonts.caskaydia-mono
         nerd-fonts.jetbrains-mono
+        nerd-fonts.blex-mono
       ];
 
       nixpkgs.overlays = [
@@ -55,6 +56,7 @@
           "bitwarden-cli"
           "cava"
           "opencode"
+          "ollama"
           "yazi"
           "yt-dlp"
           # GUI Apps
@@ -99,14 +101,16 @@
           # "monitorcontrol"
           "neovide-app"
           "obs"
+          "ollama-app"
           "opencode-desktop"
           "openscreen"
-          "raycast"
+          # "raycast"
           # "shortcat"
           "shotcut"
           "spotify"
           # "superwhisper"
           "telegram-desktop"
+          "tinycast"
           # "swipeaerospace"
           # "ubersicht"
 
