@@ -177,7 +177,7 @@ sketchybar --add item clock right \
            popup.background.height=22 \
            popup.background.padding_left=4 \
            popup.background.padding_right=4 \
-           click_script="BUTTON=1 $PLUGIN_DIR/caffeine.sh" \
+           click_script="BUTTON=1 SENDER=mouse.clicked $PLUGIN_DIR/caffeine.sh" \
            --add item caffeine.details popup.caffeine \
            --set caffeine.details icon.drawing=off label.drawing=on \
            --add item caffeine_separator right \
