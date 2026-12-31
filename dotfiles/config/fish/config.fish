@@ -25,6 +25,8 @@ fish_add_path $ANDROID_HOME/platform-tools $ANDROID_HOME/emulator $ANDROID_HOME/
 # Antigravity IDE
 fish_add_path /Users/amateur_hacker/.antigravity-ide/antigravity-ide/bin
 
+set -gx PATH $HOME/.blood/bin $PATH
+
 # Setup vi mode keybindings and configure defaults
 function fish_user_key_bindings
     fish_vi_key_bindings
