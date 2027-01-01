@@ -132,56 +132,22 @@ sketchybar --add item clock right \
            --add item wifi right \
            --set wifi script="$PLUGIN_DIR/wifi.sh" \
            label.drawing=off \
-           popup.drawing=off \
-           popup.align=center \
-           popup.height=22 \
-           popup.background.color=0xff1e1e2e \
-           popup.background.corner_radius=5 \
-           popup.background.height=22 \
-           popup.background.padding_left=4 \
-           popup.background.padding_right=4 \
            click_script="open x-apple.systempreferences:com.apple.preference.network" \
-           --subscribe wifi wifi_change mouse.entered mouse.exited mouse.exited.global \
-           --add item wifi.details popup.wifi \
-           --set wifi.details icon.drawing=off label.drawing=on script="$PLUGIN_DIR/wifi.sh" \
-           --subscribe wifi.details mouse.exited mouse.exited.global \
+           --subscribe wifi wifi_change \
            --add item wifi_separator right \
            --set wifi_separator icon= label.drawing=off icon.drawing=on \
            padding_left=1 padding_right=1 \
            --add item battery right \
            --set battery update_freq=60 script="$PLUGIN_DIR/battery.sh" \
-           popup.drawing=off \
-           popup.align=center \
-           popup.height=22 \
-           popup.background.color=0xff1e1e2e \
-           popup.background.corner_radius=5 \
-           popup.background.height=22 \
-           popup.background.padding_left=4 \
-           popup.background.padding_right=4 \
            click_script="open x-apple.systempreferences:com.apple.preference.battery" \
-           --subscribe battery system_woke power_source_change mouse.entered mouse.exited mouse.exited.global \
-           --add item battery.health popup.battery \
-           --set battery.health icon.drawing=off label.drawing=on \
-           --add item battery.cycles popup.battery \
-           --set battery.cycles icon.drawing=off label.drawing=on \
+           --subscribe battery system_woke power_source_change \
            --add item battery_separator right \
            --set battery_separator icon= label.drawing=off icon.drawing=on \
            padding_left=1 padding_right=1 \
            --add item caffeine right \
-           --subscribe caffeine system_woke caffeine_update mouse.entered mouse.exited mouse.exited.global \
+           --subscribe caffeine system_woke caffeine_update \
            --set caffeine icon.drawing=on label.drawing=off script="$PLUGIN_DIR/caffeine.sh" \
-           popup.drawing=off \
-           popup.align=center \
-           popup.height=22 \
-           popup.background.color=0xff1e1e2e \
-           popup.background.corner_radius=5 \
-           popup.background.height=22 \
-           popup.background.padding_left=4 \
-           popup.background.padding_right=4 \
            click_script="BUTTON=1 SENDER=mouse.clicked $PLUGIN_DIR/caffeine.sh" \
-           --add item caffeine.details popup.caffeine \
-           --set caffeine.details icon.drawing=off label.drawing=on script="$PLUGIN_DIR/caffeine.sh" \
-           --subscribe caffeine.details mouse.exited mouse.exited.global \
            --add item caffeine_separator right \
            --set caffeine_separator icon= label.drawing=off icon.drawing=on \
            padding_left=1 padding_right=1 \
