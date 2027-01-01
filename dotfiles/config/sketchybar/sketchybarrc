@@ -141,9 +141,10 @@ sketchybar --add item clock right \
            popup.background.padding_left=4 \
            popup.background.padding_right=4 \
            click_script="open x-apple.systempreferences:com.apple.preference.network" \
-           --subscribe wifi wifi_change mouse.entered mouse.exited \
+           --subscribe wifi wifi_change mouse.entered mouse.exited mouse.exited.global \
            --add item wifi.details popup.wifi \
-           --set wifi.details icon.drawing=off label.drawing=on \
+           --set wifi.details icon.drawing=off label.drawing=on script="$PLUGIN_DIR/wifi.sh" \
+           --subscribe wifi.details mouse.exited mouse.exited.global \
            --add item wifi_separator right \
            --set wifi_separator icon= label.drawing=off icon.drawing=on \
            padding_left=1 padding_right=1 \
@@ -158,7 +159,7 @@ sketchybar --add item clock right \
            popup.background.padding_left=4 \
            popup.background.padding_right=4 \
            click_script="open x-apple.systempreferences:com.apple.preference.battery" \
-           --subscribe battery system_woke power_source_change mouse.entered mouse.exited \
+           --subscribe battery system_woke power_source_change mouse.entered mouse.exited mouse.exited.global \
            --add item battery.health popup.battery \
            --set battery.health icon.drawing=off label.drawing=on \
            --add item battery.cycles popup.battery \
@@ -167,7 +168,7 @@ sketchybar --add item clock right \
            --set battery_separator icon= label.drawing=off icon.drawing=on \
            padding_left=1 padding_right=1 \
            --add item caffeine right \
-           --subscribe caffeine system_woke caffeine_update mouse.entered mouse.exited \
+           --subscribe caffeine system_woke caffeine_update mouse.entered mouse.exited mouse.exited.global \
            --set caffeine icon.drawing=on label.drawing=off script="$PLUGIN_DIR/caffeine.sh" \
            popup.drawing=off \
            popup.align=center \
@@ -179,7 +180,8 @@ sketchybar --add item clock right \
            popup.background.padding_right=4 \
            click_script="BUTTON=1 SENDER=mouse.clicked $PLUGIN_DIR/caffeine.sh" \
            --add item caffeine.details popup.caffeine \
-           --set caffeine.details icon.drawing=off label.drawing=on \
+           --set caffeine.details icon.drawing=off label.drawing=on script="$PLUGIN_DIR/caffeine.sh" \
+           --subscribe caffeine.details mouse.exited mouse.exited.global \
            --add item caffeine_separator right \
            --set caffeine_separator icon= label.drawing=off icon.drawing=on \
            padding_left=1 padding_right=1 \

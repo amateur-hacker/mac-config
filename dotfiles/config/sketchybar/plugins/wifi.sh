@@ -1,5 +1,16 @@
 #!/bin/sh
 
+case "$NAME" in
+  *.details)
+    case "$SENDER" in
+      mouse.exited|mouse.exited.global)
+        sketchybar --set "${NAME%.details}" popup.drawing=off
+        ;;
+    esac
+    exit 0
+    ;;
+esac
+
 case "$SENDER" in
   mouse.entered)
     sketchybar --set battery popup.drawing=off --set caffeine popup.drawing=off --set "$NAME" popup.drawing=on
